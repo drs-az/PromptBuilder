@@ -3,34 +3,190 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Domingos.ai Prompt Builder</title>
+  <title>Property Tax UW Assistant Prompt Generator</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 2rem; background: #f9f9f9; }
-    select, input, textarea, button { display: block; width: 100%; margin-top: 1rem; padding: 0.5rem; font-size: 1rem; }
-    .form-section { margin-top: 1rem; background: white; padding: 1rem; border-radius: 8px; box-shadow: 0 0 5px rgba(0,0,0,0.1); }
-    .copy-section { margin-top: 2rem; }
-    .copied { color: green; font-size: 0.9rem; margin-top: 0.5rem; }
+    :root {
+      --blue: #1a73e8;
+      --dark-blue: #0f4a8a;
+      --gray: #e6ebf2;
+      --charcoal: #1f2933;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0f172a 100%);
+      color: var(--charcoal);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .app-shell {
+      width: min(960px, 100%);
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+      padding: clamp(1.25rem, 2vw, 2rem);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--dark-blue);
+      font-size: clamp(1.5rem, 2vw + 1rem, 2.2rem);
+      letter-spacing: 0.01em;
+    }
+
+    .subtitle {
+      color: #4b5563;
+      font-size: 0.98rem;
+    }
+
+    label {
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 0.35rem;
+      display: inline-block;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      padding: 0.85rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 1rem;
+      color: #111827;
+      background: var(--white);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.18);
+    }
+
+    .form-section {
+      margin-top: 1rem;
+      background: var(--gray);
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid #d7dde5;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .copy-section {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .button-primary {
+      background: linear-gradient(135deg, var(--blue), #0b67d1);
+      color: var(--white);
+      border: none;
+      padding: 0.95rem 1.2rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(26, 115, 232, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      width: 100%;
+    }
+
+    .button-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(26, 115, 232, 0.45);
+    }
+
+    .button-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 6px 14px rgba(26, 115, 232, 0.35);
+    }
+
+    .link-launch {
+      text-align: center;
+      font-weight: 700;
+      color: var(--dark-blue);
+      text-decoration: none;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(26, 115, 232, 0.35);
+      background: #f0f4ff;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .link-launch:hover {
+      background: #e2ebff;
+      border-color: var(--blue);
+    }
+
+    .copied {
+      color: #047857;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .output-area {
+      min-height: 180px;
+      resize: vertical;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 0.75rem;
+      }
+
+      .app-shell {
+        padding: 1rem;
+      }
+    }
   </style>
 </head>
 <body>
-  <h1>Domingos.ai Prompt Builder</h1>
+  <main class="app-shell">
+    <header>
+      <h1>Property Tax UW Assistant Prompt Generator</h1>
+      <p class="subtitle">Generate tailored prompts for underwriting and property tax guidance with a professional, responsive interface.</p>
+    </header>
 
-  <label for="purpose">Select Purpose:</label>
-  <select id="purpose">
-    <option value="">-- Select --</option>
-    <option>Parse Deal Underwriting</option>
-    <option>Acquisition Underwriting</option>
-    <option>Property Tax Guide by County</option>
-    <option>Maricopa County Multifamily Property Tax Forecast</option>
-  </select>
+    <label for="purpose">Select Purpose</label>
+    <select id="purpose">
+      <option value="">-- Select --</option>
+      <option>Parse Deal Underwriting</option>
+      <option>Acquisition Underwriting</option>
+      <option>Property Tax Guide by County</option>
+      <option>Maricopa County Multifamily Property Tax Forecast</option>
+    </select>
 
-  <div id="formInputs" class="form-section"></div>
+    <div id="formInputs" class="form-section"></div>
 
-  <div class="copy-section">
-    <button onclick="copyPrompt()">Copy Prompt</button>
-    <div id="copiedMsg" class="copied" style="display:none">Prompt copied!</div>
-    <textarea id="promptOutput" rows="10" placeholder="Prompt will appear here..." readonly></textarea>
-  </div>
+    <div class="copy-section">
+      <button class="button-primary" onclick="copyPrompt()">Copy Prompt</button>
+      <a class="link-launch" href="https://m365.cloud.microsoft:443/chat/?titleId=T_17304eb4-c90a-a845-696e-5d5de8a06c1b&source=embedded-builder" target="_blank" rel="noopener noreferrer">Launch Property Tax UW Assistant</a>
+      <div id="copiedMsg" class="copied">Prompt copied!</div>
+      <textarea id="promptOutput" class="output-area" rows="10" placeholder="Prompt will appear here..." readonly></textarea>
+    </div>
+  </main>
 
   <script>
     const formInputs = document.getElementById('formInputs');
