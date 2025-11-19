@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Domingos.ai Prompt Builder</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; background: #f9f9f9; }
+    select, input, textarea, button { display: block; width: 100%; margin-top: 1rem; padding: 0.5rem; font-size: 1rem; }
+    .form-section { margin-top: 1rem; background: white; padding: 1rem; border-radius: 8px; box-shadow: 0 0 5px rgba(0,0,0,0.1); }
+    .copy-section { margin-top: 2rem; }
+    .copied { color: green; font-size: 0.9rem; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <h1>Domingos.ai Prompt Builder</h1>
+
+  <label for="purpose">Select Purpose:</label>
+  <select id="purpose">
+    <option value="">-- Select --</option>
+    <option>Parse Deal Underwriting</option>
+    <option>Acquisition Underwriting</option>
+    <option>Property Tax Guide by County</option>
+    <option>Maricopa County Multifamily Property Tax Forecast</option>
+  </select>
+
+  <div id="formInputs" class="form-section"></div>
+
+  <div class="copy-section">
+    <button onclick="copyPrompt()">Copy Prompt</button>
+    <div id="copiedMsg" class="copied" style="display:none">Prompt copied!</div>
+    <textarea id="promptOutput" rows="10" placeholder="Prompt will appear here..." readonly></textarea>
+  </div>
+
+  <script>
+    const formInputs = document.getElementById('formInputs');
+    const purposeSelect = document.getElementById('purpose');
+    const promptOutput = document.getElementById('promptOutput');
+    const copiedMsg = document.getElementById('copiedMsg');
+
+    purposeSelect.addEventListener('change', () => {
+      const purpose = purposeSelect.value;
+      formInputs.innerHTML = '';
+      promptOutput.value = '';
+      copiedMsg.style.display = 'none';
+
+      if (purpose === 'Parse Deal Underwriting') {
+        formInputs.innerHTML = `
+          <input id="unitCount" placeholder="Unit count">
+          <input id="countyState" placeholder="County, State where the project is located">
+          <input id="sponsorForecast" placeholder="Sponsor's tax forecast (in dollars)">
+          <input id="land" placeholder="Land value">
+          <input id="hard" placeholder="Hard costs">
+          <input id="levy" placeholder="Levy rate (e.g., 0.01)">
+          <input id="noi" placeholder="NOI (Internal)">
+          <input id="pta" placeholder="Property Tax Assumption (Internal)">
+          <input id="cap" placeholder="Cap rate (e.g., 0.05)">
+        `;
+      } else if (purpose === 'Acquisition Underwriting') {
+        formInputs.innerHTML = `<input id="address" placeholder="Full Property Address">`;
+      } else if (purpose === 'Property Tax Guide by County') {
+        formInputs.innerHTML = `<input id="countyState" placeholder="County, State">`;
+      } else if (purpose === 'Maricopa County Multifamily Property Tax Forecast') {
+        formInputs.innerHTML = `
+          <input id="parcel" placeholder="Parcel Number">
+          <input id="tac" placeholder="Tax Area Code (e.g., 800000)">
+          <input id="noi2" placeholder="Net Operating Income (NOI)">
+          <input id="cap2" placeholder="Cap Rate (optional)">
+          <input id="units" placeholder="Unit Count">
+        `;
+      }
+    });
+
+    function copyPrompt() {
+      const purpose = purposeSelect.value;
+      let prompt = '';
+      if (purpose === 'Parse Deal Underwriting') {
+        prompt = `📘 Deal Introduction:\nUnit count: ${document.getElementById('unitCount').value}\nCounty, State where the project is located: ${document.getElementById('countyState').value}\nSponsor's tax forecast (in dollars): ${document.getElementById('sponsorForecast').value}\n\n🏗 Cost Approach Inputs:\nLand value: ${document.getElementById('land').value}\nHard costs: ${document.getElementById('hard').value}\nLevy rate: ${document.getElementById('levy').value}\n\n💼 Income Approach Inputs:\nNet Operating Income (NOI): ${document.getElementById('noi').value}\nProperty Tax Assumption: ${document.getElementById('pta').value}\nCap rate: ${document.getElementById('cap').value}`;
+      } else if (purpose === 'Acquisition Underwriting') {
+        prompt = `Please enter the full address of the multifamily property (including street, city, state, and ZIP code):\n${document.getElementById('address').value}`;
+      } else if (purpose === 'Property Tax Guide by County') {
+        prompt = `Create a property tax guide for multifamily properties in:\n${document.getElementById('countyState').value}`;
+      } else if (purpose === 'Maricopa County Multifamily Property Tax Forecast') {
+        const cap = document.getElementById('cap2').value || '5.25% (default used)';
+        prompt = `Maricopa County Multifamily Property Tax Forecast Inputs:\nParcel Number: ${document.getElementById('parcel').value}\nTax Area Code: ${document.getElementById('tac').value}\nNet Operating Income: ${document.getElementById('noi2').value}\nCap Rate: ${cap}\nUnit Count: ${document.getElementById('units').value}`;
+      }
+      promptOutput.value = prompt;
+      navigator.clipboard.writeText(prompt).then(() => {
+        copiedMsg.style.display = 'block';
+        setTimeout(() => copiedMsg.style.display = 'none', 2000);
+      });
+    }
+  </script>
+</body>
+</html>
